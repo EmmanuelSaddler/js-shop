@@ -1,66 +1,9 @@
-const cart = [];
-const products = [
-    {
-        productName: "T-Shirt",
-        price: 24.99,
-        inStock: true,
-        category: "Clothing",
-    },
-    {
-        productName: "Hat",
-        price: 9.99,
-        inStock: true,
-        category: "Clothing",
-    },
-    {
-        productName: "Pants",
-        price: 19.99,
-        inStock: true,
-        category: "Clothing",
-    },
-    {
-        productName: "Figure",
-        price: 25.99,
-        inStock: true,
-        category: "Object",
-    },
-]
+import { products } from "./products.js";
+import { cart, addToCart } from "./cart.js";
 
 function updateCartCount() {
     document.getElementById("cart-count").textContent = cart.length;
 }
-
-function addToCart(productName) {
-  const product = products.find(
-    item => item.productName === productName
-  );
-
-  if (!product) {
-    console.log("Product not found.");
-  }
-  else if (!product.inStock) {
-    console.log(`${productName} is out of stock.`);
-  }
-  else {
-    cart.push(product);
-    console.log(`${productName} added to cart.`);
-
-    updateCartCount();
-  }
-}
-
-function viewCart() {
-  let total = 0;
-
-  for (let item of cart) {
-    console.log(`${item.productName} - $${item.price}`);
-    total += item.price;
-  }
-
-  console.log(`Total: $${total.toFixed(2)}`);
-}
-
-viewCart();
 
 function filterByCategory(category) {
 
@@ -116,7 +59,20 @@ function renderProducts(productArray) {
             "Add to Cart";
 
         button.addEventListener("click", () => {
-            addToCart(product.productName);
+            try {
+                addToCart(product.productName);
+
+                document.getElementById("error-message").textContent = "";
+
+                updateCartCount();
+            }
+            catch (error) {
+                document.getElementById("error-message").textContent =
+                    error.message;
+            }
+            finally {
+                console.log("Add to cart attempt finished.");
+            }
         });
 
         card.appendChild(productName);
